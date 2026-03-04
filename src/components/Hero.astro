@@ -1,0 +1,63 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref: string;
+  secondaryLabel: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  image,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel
+} = Astro.props;
+---
+
+<section class="shell relative min-h-[72vh] pt-8 md:pt-14">
+  <div class="panel-strong grid overflow-hidden rounded-[2rem] md:grid-cols-[1.1fr_0.9fr]">
+    <div class="flex flex-col justify-between gap-10 px-6 py-8 md:px-10 md:py-12">
+      <div class="space-y-6 fade-up">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="max-w-3xl text-[clamp(3.4rem,8vw,7.2rem)] font-extrabold leading-[0.88]">
+          {title}
+        </h1>
+        <p class="max-w-xl text-base leading-8 text-[var(--color-muted)] md:text-lg">
+          {description}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4 sm:flex-row">
+        <a
+          href={primaryHref}
+          class="inline-flex items-center justify-center rounded-full bg-[var(--color-accent)] px-6 py-3 font-semibold text-black hover:-translate-y-0.5"
+        >
+          {primaryLabel}
+        </a>
+        <a
+          href={secondaryHref}
+          class="inline-flex items-center justify-center rounded-full border border-white/10 px-6 py-3 font-semibold text-white hover:border-[var(--color-accent-soft)] hover:text-[var(--color-accent-soft)]"
+        >
+          {secondaryLabel}
+        </a>
+      </div>
+    </div>
+
+    <div class="ambient-image min-h-[320px] md:min-h-full">
+      <img src={image} alt={title} class="h-full w-full object-cover" loading="eager" />
+      <div class="absolute inset-x-0 top-0 flex justify-end p-6">
+        <div class="panel rounded-full px-4 py-2 text-xs uppercase tracking-[0.28em] text-[var(--color-muted)]">
+          Editorial storefront
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

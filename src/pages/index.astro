@@ -1,0 +1,144 @@
+---
+import FeaturedBoard from '../components/FeaturedBoard.astro';
+import Hero from '../components/Hero.astro';
+import ProductCard from '../components/ProductCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCatalogProducts, getFeaturedBoards } from '../lib/catalog';
+
+const featuredBoards = await getFeaturedBoards();
+const allProducts = await getCatalogProducts();
+const heroBoard = featuredBoards[0] ?? allProducts[0];
+const partsHighlights = allProducts.filter((product) => product.category !== 'boards').slice(0, 4);
+---
+
+<BaseLayout
+  title="Flowing Boards | Modern Bamboo Longboards"
+  description="A redesigned Flowing Boards storefront built around editorial storytelling, focused product pages, and frictionless checkout."
+  image={heroBoard?.heroImage}
+  transparentHeader={true}
+>
+  <Hero
+    eyebrow="Making life better"
+    title="Brazilian bamboo boards, reframed as a cleaner modern shop."
+    description="The clutter is gone. What remains is the deck, the build, the story, and a direct path from inspiration to checkout."
+    image={heroBoard?.heroImage ?? 'https://flowingboards.com/wp-content/uploads/2016/09/cropped-cropped-logo-flowingboards-2-1.png'}
+    primaryHref="#featured"
+    primaryLabel="Explore featured builds"
+    secondaryHref="/parts"
+    secondaryLabel="Shop parts"
+  />
+
+  <section class="shell mt-16 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+    <div class="space-y-5">
+      <p class="eyebrow">Brand story</p>
+      <h2 class="section-title">Bamboo flex, Brazilian production, and a ride-first point of view.</h2>
+    </div>
+    <div class="panel rounded-[1.8rem] p-8">
+      <p class="lede">
+        Flowing Boards has always had the raw ingredients: made-in-Brazil craft, bamboo-forward
+        construction, and shapes built for dancing, freestyle, freeride, and downhill. This redesign
+        sharpens the experience into a smaller set of stronger pages that highlight those strengths.
+      </p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-[1.3rem] border border-white/8 bg-black/20 p-5">
+          <p class="eyebrow">01</p>
+          <h3 class="mt-3 text-xl font-bold">Editorial product pages</h3>
+        </div>
+        <div class="rounded-[1.3rem] border border-white/8 bg-black/20 p-5">
+          <p class="eyebrow">02</p>
+          <h3 class="mt-3 text-xl font-bold">Cart + Stripe checkout</h3>
+        </div>
+        <div class="rounded-[1.3rem] border border-white/8 bg-black/20 p-5">
+          <p class="eyebrow">03</p>
+          <h3 class="mt-3 text-xl font-bold">Admin-ready Neon catalog</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="shell mt-20">
+    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow">Featured boards</p>
+        <h2 class="section-title">Flagship shapes with more room to breathe.</h2>
+      </div>
+      <p class="max-w-xl text-sm leading-7 text-[var(--color-muted)]">
+        Four hero models lead the catalog. Each page keeps the focus on imagery, variant choice,
+        pricing clarity, and stock instead of burying the deck inside a giant generic grid.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      {featuredBoards.map((product) => <FeaturedBoard product={product} />)}
+    </div>
+  </section>
+
+  <section class="shell mt-20">
+    <div class="panel grid gap-6 rounded-[1.9rem] p-8 md:grid-cols-3">
+      <div>
+        <p class="eyebrow">Social proof</p>
+        <h2 class="mt-3 text-3xl font-bold">Built for riders who want real response underfoot.</h2>
+      </div>
+      <blockquote class="rounded-[1.5rem] border border-white/8 bg-black/20 p-5 text-sm leading-7 text-[var(--color-muted)]">
+        “The new board pages finally feel like the decks: intentional, clean, and performance-first.”
+      </blockquote>
+      <blockquote class="rounded-[1.5rem] border border-white/8 bg-black/20 p-5 text-sm leading-7 text-[var(--color-muted)]">
+        “Less noise, better imagery, faster checkout. This is the version of Flowing Boards the
+        catalog deserved.”
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="shell mt-20">
+    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow">Parts & accessories</p>
+        <h2 class="section-title">Minimal add-ons for a complete setup.</h2>
+      </div>
+      <a
+        href="/parts"
+        class="inline-flex items-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white hover:border-[var(--color-accent)]"
+      >
+        Browse all parts
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      {partsHighlights.map((product) => <ProductCard product={product} />)}
+    </div>
+  </section>
+
+  <section class="shell mt-20 pb-12">
+    <div class="panel-strong rounded-[2rem] p-8 md:p-10">
+      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <p class="eyebrow">Newsletter / community</p>
+          <h2 class="section-title">Keep the next drop, restock, and custom build in view.</h2>
+        </div>
+        <div class="space-y-5">
+          <p class="section-copy">
+            Use this section to collect email or send people straight into WhatsApp for custom setup
+            questions. The redesign keeps the CTA narrow and obvious instead of spreading attention
+            across dozens of competing modules.
+          </p>
+          <div class="flex flex-col gap-4 sm:flex-row">
+            <a
+              href="https://wa.me/5511942644400"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center justify-center rounded-full bg-[var(--color-accent)] px-6 py-3 font-semibold text-black"
+            >
+              Ask about a custom build
+            </a>
+            <a
+              href="/about"
+              class="inline-flex items-center justify-center rounded-full border border-white/10 px-6 py-3 font-semibold text-white"
+            >
+              Read the brand story
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

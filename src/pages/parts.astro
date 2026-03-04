@@ -1,0 +1,51 @@
+---
+import ProductCard from '../components/ProductCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCatalogProducts } from '../lib/catalog';
+
+const products = (await getCatalogProducts()).filter((product) => product.category !== 'boards');
+const groups = ['wheels', 'trucks', 'bearings', 'accessories', 'footwear'].map((category) => ({
+  category,
+  products: products.filter((product) => product.category === category)
+}));
+---
+
+<BaseLayout
+  title="Parts | Flowing Boards"
+  description="Wheels, trucks, bearings, and hardgoods surfaced in a tighter parts catalog."
+>
+  <section class="shell py-12">
+    <div class="max-w-3xl space-y-5">
+      <p class="eyebrow">Parts / accessories</p>
+      <h1 class="text-[clamp(3rem,6vw,5.8rem)] font-bold leading-[0.9]">
+        Setup essentials without the old storefront clutter.
+      </h1>
+      <p class="section-copy">
+        The parts page is intentionally quieter: grouped by category, fast to scan, and buyable
+        directly into the shared cart drawer.
+      </p>
+    </div>
+  </section>
+
+  <section class="shell space-y-16 pb-12">
+    {
+      groups
+        .filter((group) => group.products.length > 0)
+        .map((group) => (
+          <div>
+            <div class="mb-6 flex items-end justify-between gap-6">
+              <div>
+                <p class="eyebrow">{group.category}</p>
+                <h2 class="text-3xl font-bold capitalize">{group.category}</h2>
+              </div>
+              <p class="text-sm text-[var(--color-muted)]">{group.products.length} products</p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+              {group.products.map((product) => <ProductCard product={product} />)}
+            </div>
+          </div>
+        ))
+    }
+  </section>
+</BaseLayout>

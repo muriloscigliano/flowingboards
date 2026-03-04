@@ -1,0 +1,23 @@
+---
+import AdminPanel from '../../components/AdminPanel.tsx';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isAdminAuthenticated, readAdminSession } from '../../lib/auth';
+import { isDatabaseConfigured } from '../../lib/db';
+
+const authenticated = isAdminAuthenticated(Astro.cookies);
+const email = readAdminSession(Astro.cookies);
+---
+
+<BaseLayout
+  title="Admin | Flowing Boards"
+  description="Protected admin interface for products, variants, and orders."
+>
+  <section class="shell py-12">
+    <AdminPanel
+      client:load
+      authenticated={authenticated}
+      email={email}
+      databaseConfigured={isDatabaseConfigured()}
+    />
+  </section>
+</BaseLayout>

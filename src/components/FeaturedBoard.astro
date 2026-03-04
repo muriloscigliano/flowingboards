@@ -1,0 +1,48 @@
+---
+import { formatPrice } from '../lib/format';
+import type { CatalogProduct } from '../lib/types';
+
+interface Props {
+  product: CatalogProduct;
+}
+
+const { product } = Astro.props;
+const lowestPrice = Math.min(...product.variants.map((variant) => variant.price));
+---
+
+<a
+  href={`/boards/${product.slug}`}
+  class="group panel flex h-full flex-col overflow-hidden rounded-[1.75rem] border-white/10"
+>
+  <div class="ambient-image aspect-[4/4.8] overflow-hidden">
+    <img
+      src={product.heroImage}
+      alt={product.name}
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+      loading="lazy"
+    />
+  </div>
+  <div class="flex flex-1 flex-col gap-5 p-6">
+    <div class="flex flex-wrap gap-2">
+      {
+        product.badges.slice(0, 2).map((badge) => (
+          <span class="pill">{badge}</span>
+        ))
+      }
+    </div>
+    <div class="space-y-3">
+      <p class="eyebrow">{product.series}</p>
+      <h3 class="text-3xl font-bold">{product.name}</h3>
+      <p class="text-sm leading-7 text-[var(--color-muted)]">{product.story}</p>
+    </div>
+    <div class="mt-auto flex items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.24em] text-[var(--color-muted)]">From</p>
+        <p class="text-2xl font-semibold">{formatPrice(lowestPrice)}</p>
+      </div>
+      <span class="rounded-full border border-white/10 px-4 py-2 text-sm text-[var(--color-muted)] group-hover:border-[var(--color-accent)] group-hover:text-white">
+        View build
+      </span>
+    </div>
+  </div>
+</a>

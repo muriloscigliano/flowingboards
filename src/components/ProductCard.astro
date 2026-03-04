@@ -1,0 +1,41 @@
+---
+import QuickAddButton from './QuickAddButton.tsx';
+import { formatPrice } from '../lib/format';
+import type { CatalogProduct } from '../lib/types';
+
+interface Props {
+  product: CatalogProduct;
+}
+
+const { product } = Astro.props;
+const variant = product.variants[0];
+---
+
+<article class="panel h-full rounded-[1.5rem] p-5">
+  <div class="aspect-[1.1/1] overflow-hidden rounded-[1.2rem] bg-black/20">
+    <img src={product.heroImage} alt={product.name} class="h-full w-full object-cover" loading="lazy" />
+  </div>
+  <div class="mt-5 space-y-3">
+    <p class="eyebrow">{product.category}</p>
+    <h3 class="text-2xl font-bold">{product.name}</h3>
+    <p class="min-h-[4.5rem] text-sm leading-7 text-[var(--color-muted)]">{product.description}</p>
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.24em] text-[var(--color-muted)]">Price</p>
+        <p class="text-2xl font-semibold">{formatPrice(variant.price)}</p>
+      </div>
+      <QuickAddButton
+        client:load
+        productSlug={product.slug}
+        productName={product.name}
+        category={product.category}
+        variantId={variant.id}
+        variantTitle={variant.title}
+        price={variant.price}
+        compareAtPrice={variant.compareAtPrice}
+        image={variant.images[0] ?? product.heroImage}
+        disabled={!variant.inStock}
+      />
+    </div>
+  </div>
+</article>

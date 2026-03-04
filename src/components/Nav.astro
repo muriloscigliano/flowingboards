@@ -1,0 +1,67 @@
+---
+import CartDrawer from './CartDrawer.tsx';
+
+interface Props {
+  currentPath: string;
+  transparent?: boolean;
+}
+
+const { currentPath, transparent = false } = Astro.props;
+
+const links = [
+  { href: '/#featured', label: 'Boards', match: currentPath === '/' || currentPath.startsWith('/boards') },
+  { href: '/parts', label: 'Parts', match: currentPath.startsWith('/parts') },
+  { href: '/about', label: 'About', match: currentPath.startsWith('/about') },
+  { href: '/checkout', label: 'Checkout', match: currentPath.startsWith('/checkout') }
+];
+---
+
+<header
+  class={`sticky top-0 z-50 border-b ${transparent ? 'border-transparent' : 'border-white/8'} ${
+    transparent ? 'bg-transparent' : 'bg-[rgba(8,9,6,0.78)] backdrop-blur-xl'
+  }`}
+>
+  <div class="shell flex items-center justify-between gap-6 py-4">
+    <a href="/" class="group flex items-center gap-3">
+      <span class="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-xs font-bold tracking-[0.35em] text-[var(--color-accent)]">
+        FB
+      </span>
+      <div>
+        <div class="font-[var(--font-display)] text-lg font-bold uppercase tracking-[0.18em]">
+          Flowing Boards
+        </div>
+        <div class="text-xs uppercase tracking-[0.22em] text-[var(--color-muted)]">
+          Making life better
+        </div>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-3 md:gap-6">
+      <nav class="hidden items-center gap-6 md:flex">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class={`text-sm uppercase tracking-[0.22em] ${
+                link.match ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)]'
+              } hover:text-white`}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a
+        href="https://wa.me/5511942644400"
+        target="_blank"
+        rel="noreferrer"
+        class="hidden rounded-full border border-white/10 px-4 py-2 text-sm text-[var(--color-muted)] hover:border-[var(--color-accent)] hover:text-white lg:inline-flex"
+      >
+        WhatsApp Concierge
+      </a>
+
+      <CartDrawer client:load />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,345 @@
+{
+  "site": "flowingboards.com",
+  "extracted_date": "2026-03-04",
+  "visual_branding_description": "The Flowing Boards website uses a clean, minimalist aesthetic with a monochromatic base palette of black, white, and grays. The design features high-contrast black text on white backgrounds, black and white photography, and strategic use of accent colors for calls-to-action and interactive elements. The branding emphasizes natural wood tones from product photography, complemented by vibrant accent colors for emphasis.",
+  
+  "css_custom_properties": {
+    "backgrounds": {
+      "--thegem-to-main-bg-color": "#ffffff",
+      "--main-bg-color": "#ffffff",
+      "--main-bg-color-08": "rgba(255, 255, 255, 0.8)",
+      "--styled-bg-color": "#f4f6f7",
+      "--thegem-to-navigation-background-color": "#ffffff",
+      "--thegem-to-mobile-menu-bg-color": "#000",
+      "--thegem-to-overlay-menu-bg-color": "#212331",
+      "--thegem-to-menu-level2-bg-color": "#212331",
+      "--thegem-to-menu-level3-bg-color": "#393d50"
+    },
+    
+    "text_colors": {
+      "--thegem-to-body-color": "#5f727f",
+      "--thegem-to-h1-color": "#222",
+      "--thegem-to-h2-color": "#222",
+      "--thegem-to-h3-color": "#222",
+      "--thegem-to-h4-color": "#3c3950",
+      "--thegem-to-h5-color": "#222",
+      "--thegem-to-h6-color": "#222",
+      "--thegem-to-overlay-menu-color": "#ffffff",
+      "--thegem-to-mobile-menu-level1-color": "#ffffff",
+      "--thegem-to-menu-level1-color": "#3c3950",
+      "--thegem-to-menu-level2-color": "#99a9b5",
+      "--thegem-to-menu-level3-color": "#99a9b5"
+    },
+    
+    "accent_colors": {
+      "--thegem-to-styled-color1": "#F44336FF",
+      "--thegem-to-styled-color2": "#99a9b5",
+      "--thegem-to-styled-color3": "#f44336",
+      "--thegem-to-styled-color4": "#131314"
+    },
+    
+    "interactive_states": {
+      "--thegem-to-link-color": "#d6c031",
+      "--thegem-to-hover-default-color": "#d6c031",
+      "--thegem-to-menu-level1-active-color": "#00bcd4",
+      "--thegem-to-menu-level1-hover-color": "#00bcd4",
+      "--thegem-to-overlay-menu-hover-color": "#00bcd4",
+      "--thegem-to-overlay-menu-active-color": "#00bcd4",
+      "--thegem-to-mobile-menu-level1-active-color": "#c6d400",
+      "--thegem-to-mobile-menu-level2-active-color": "#c6d400",
+      "--thegem-to-widget-hover-link_color": "#F44336FF"
+    },
+    
+    "product_colors": {
+      "--thegem-to-product-title-color": "#3c3950",
+      "--thegem-to-product-title-cart-color": "#00bcd4",
+      "--thegem-to-product-price-color": "#3c3950",
+      "--thegem-to-product-grid-title-color": "#5F727FFF",
+      "--thegem-to-product-grid-title-hover-color": "#3C3950FF",
+      "--thegem-to-product-grid-category-color": "#99A9B5FF",
+      "--thegem-to-product-grid-category-hover-color": "#00BCD4FF",
+      "--thegem-to-product-grid-price-color": "#5F727FFF"
+    },
+    
+    "form_elements": {
+      "--thegem-to-form-elements-background-color": "#f4f6f7",
+      "--thegem-to-form-elements-text-color": "#3c3950",
+      "--thegem-to-form-elements-border-color": "#dfe5e8"
+    },
+    
+    "ui_elements": {
+      "--thegem-to-divider-color": "#dfe5e8",
+      "--thegem-to-box-border-color": "#dfe5e8",
+      "--thegem-to-pagination-color": "#99a9b5",
+      "--thegem-to-pagination-background-color": "#ffffff",
+      "--thegem-to-breadcrumbs-color": "#99A9B5FF",
+      "--thegem-to-system-icons-font-color": "#99a3b0",
+      "--thegem-to-system-icons-font2-color": "#b6c6c9"
+    },
+    
+    "buttons": {
+      "--thegem-to-button-basic-color": "#ffffff",
+      "--thegem-to-button-basic-background-color": "#b6c6c9"
+    }
+  },
+  
+  "key_brand_colors": {
+    "primary_brand_colors": {
+      "description": "Core brand identity colors used for accents and CTAs",
+      "red_accent": {
+        "hex": "#F44336",
+        "rgb": "rgb(244, 67, 54)",
+        "usage": "Primary accent color, sale badges, active states, hover effects, attribute selectors"
+      },
+      "cyan_blue": {
+        "hex": "#00BCD4",
+        "rgb": "rgb(0, 188, 212)",
+        "usage": "Secondary accent, menu active states, product links, hover states"
+      },
+      "lime_green": {
+        "hex": "#C6D400",
+        "rgb": "rgb(198, 212, 0)",
+        "usage": "Mobile menu active states, tertiary accent"
+      },
+      "gold_yellow": {
+        "hex": "#D6C031",
+        "rgb": "rgb(214, 192, 49)",
+        "usage": "Links, hover states, sale badges (alternative), ratings"
+      }
+    },
+    
+    "action_colors": {
+      "whatsapp_green": {
+        "hex": "#25D366",
+        "rgb": "rgb(37, 211, 102)",
+        "usage": "WhatsApp chat button and contact elements"
+      },
+      "success_green": {
+        "hex": "#12AF04",
+        "rgb": "rgb(18, 175, 4)",
+        "usage": "Add to cart buttons, in-stock labels, positive actions"
+      }
+    },
+    
+    "neutral_palette": {
+      "white": {
+        "hex": "#FFFFFF",
+        "rgb": "rgb(255, 255, 255)",
+        "usage": "Main background, text on dark backgrounds, cards"
+      },
+      "off_white": {
+        "hex": "#FEFFFF",
+        "rgb": "rgb(254, 255, 255)",
+        "usage": "Alternative white shade"
+      },
+      "light_gray": {
+        "hex": "#F4F6F7",
+        "rgb": "rgb(244, 246, 247)",
+        "usage": "Section backgrounds, form elements, subtle backgrounds"
+      },
+      "border_gray": {
+        "hex": "#DFE5E8",
+        "rgb": "rgb(223, 229, 232)",
+        "usage": "Dividers, borders, form element borders"
+      },
+      "medium_gray": {
+        "hex": "#99A9B5",
+        "rgb": "rgb(153, 169, 181)",
+        "usage": "Secondary text, menu items, metadata, categories"
+      },
+      "slate_gray": {
+        "hex": "#5F727F",
+        "rgb": "rgb(95, 114, 127)",
+        "usage": "Body text, primary text color"
+      },
+      "dark_slate": {
+        "hex": "#3C3950",
+        "rgb": "rgb(60, 57, 80)",
+        "usage": "Headings, menu items, strong text, product titles"
+      },
+      "charcoal": {
+        "hex": "#212331",
+        "rgb": "rgb(33, 35, 49)",
+        "usage": "Dark backgrounds, menu dropdowns, overlay menu"
+      },
+      "near_black": {
+        "hex": "#131314",
+        "rgb": "rgb(19, 19, 20)",
+        "usage": "Very dark backgrounds, footer"
+      },
+      "black": {
+        "hex": "#000000",
+        "rgb": "rgb(0, 0, 0)",
+        "usage": "Text, icons, strong contrast elements"
+      }
+    }
+  },
+  
+  "element_specific_colors": {
+    "header": {
+      "background": "#ffffff",
+      "text": "#3c3950",
+      "logo_area": "Black and white circular logo"
+    },
+    
+    "hero_section": {
+      "background": "#ffffff",
+      "heading_text": "#222222",
+      "body_text": "#5f727f"
+    },
+    
+    "buttons": {
+      "primary_cta": {
+        "background": "#12af04",
+        "text": "#ffffff",
+        "hover_state": "Darker green"
+      },
+      "secondary_button": {
+        "background": "#b6c6c9",
+        "text": "#ffffff"
+      },
+      "dark_button": {
+        "background": "Dark gray (#444, #46485c)",
+        "text": "#ffffff",
+        "usage": "VER TODOS OS MODELOS button"
+      },
+      "whatsapp_button": {
+        "background": "#25d366",
+        "text": "#ffffff",
+        "border": "#25d366"
+      }
+    },
+    
+    "product_badges": {
+      "discount_badge": {
+        "background": "#F44336",
+        "text": "#ffffff",
+        "shape": "Circular",
+        "note": "Shows percentage off (e.g., -23%)"
+      },
+      "sale_badge_alternative": {
+        "background": "#d6c031",
+        "text": "#ffffff",
+        "border": "#d6c031"
+      }
+    },
+    
+    "ratings": {
+      "star_color": "Gold/Yellow (#d6c031 or similar)",
+      "empty_star": "Gray outline"
+    },
+    
+    "footer": {
+      "background": "#ffffff (main footer), #000000 (bottom section)",
+      "text": "#5f727f (main), #ffffff (dark section)",
+      "headings": "#3c3950",
+      "links": "#d6c031",
+      "social_icons": "#000000"
+    },
+    
+    "navigation": {
+      "background": "#ffffff",
+      "text": "#3c3950",
+      "active_text": "#00bcd4",
+      "hover_text": "#00bcd4",
+      "dropdown_background": "#212331",
+      "dropdown_text": "#99a9b5",
+      "mobile_menu_background": "#000000",
+      "mobile_menu_text": "#ffffff",
+      "mobile_menu_active": "#c6d400"
+    }
+  },
+  
+  "all_unique_colors_found": {
+    "hex_colors": [
+      "#000",
+      "#000000",
+      "#00BCD4",
+      "#00bcd4",
+      "#12af04",
+      "#131314",
+      "#171717",
+      "#212227",
+      "#212331",
+      "#222",
+      "#25d366",
+      "#333",
+      "#384554",
+      "#393d4f",
+      "#393d50",
+      "#394050",
+      "#3C3950",
+      "#3c3950",
+      "#444",
+      "#46485c",
+      "#494660",
+      "#494c64",
+      "#4c5867",
+      "#4e4e4e",
+      "#5F727F",
+      "#5f727f",
+      "#91a0ac",
+      "#99A9B5",
+      "#99a3b0",
+      "#99a9b5",
+      "#DFE5E8",
+      "#F44336",
+      "#FFFFFF",
+      "#b6c6c9",
+      "#b9b8be",
+      "#bbbbbb",
+      "#c6d400",
+      "#ccc",
+      "#d6c031",
+      "#dfe5e8",
+      "#f1f1f1",
+      "#f2f2f2",
+      "#f41",
+      "#f44336",
+      "#f4f6f7",
+      "#f7f7f7",
+      "#feffff",
+      "#fff",
+      "#ffffff"
+    ],
+    
+    "rgba_colors": [
+      "rgba(0, 0, 0, 0)",
+      "rgba(0, 0, 0, 0.5)",
+      "rgba(0, 0, 0, 0.8)",
+      "rgba(0, 188, 212, 0.75)",
+      "rgba(190, 190, 190, 0.1)",
+      "rgba(214, 192, 49, 0.3)",
+      "rgba(214, 192, 49, 0.8)",
+      "rgba(255, 255, 255, 0)",
+      "rgba(255, 255, 255, 0.8)",
+      "rgba(255, 216, 0, 0.8)",
+      "rgba(255, 43, 88, 0.8)",
+      "rgba(45, 62, 79, 0.2)",
+      "rgba(5, 5, 5, 0.1)",
+      "rgba(53, 64, 147, 0.75)",
+      "rgba(60, 57, 80, 0.6)",
+      "rgba(70, 72, 92, 0.7)",
+      "rgba(70, 72, 92, 0.8)",
+      "rgba(95, 114, 127, 0.7)"
+    ]
+  },
+  
+  "color_theme_summary": {
+    "primary_theme": "Minimalist monochrome with bold accent colors",
+    "color_scheme": "Light theme with strategic dark sections",
+    "accent_strategy": "Red (#F44336) as primary accent, Cyan (#00BCD4) as secondary, Gold (#D6C031) for links/hover",
+    "contrast_approach": "High contrast black text on white, with gray scale for hierarchy",
+    "call_to_action_colors": "Green (#12AF04, #25D366) for actions, Red (#F44336) for urgency/sales",
+    "dark_mode_elements": "Footer sections, menu overlays, product backgrounds use dark grays and black",
+    "typography_colors": "Black (#222) for headings, slate gray (#5F727F) for body text, medium gray (#99A9B5) for secondary text"
+  },
+  
+  "brand_identity_notes": {
+    "visual_style": "Clean, modern, athletic/action sports aesthetic",
+    "photography_style": "Black and white with natural wood product tones",
+    "color_psychology": "Red for excitement/sales, Blue for trust/reliability, Green for action/success, Gold for quality/value",
+    "accessibility": "High contrast ratios for readability, clear hierarchy",
+    "consistency": "Consistent use of accent colors across CTAs and interactive elements"
+  }
+}

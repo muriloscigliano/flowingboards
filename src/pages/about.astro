@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Flowing Boards"
+  description="The bamboo philosophy, made-in-Brazil production, and customization direction behind Flowing Boards."
+>
+  <section class="shell py-12">
+    <div class="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
+      <div class="space-y-5">
+        <p class="eyebrow">About the brand</p>
+        <h1 class="text-[clamp(3rem,6vw,5.8rem)] font-bold leading-[0.9]">
+          Built in Brazil, shaped around flow, and still anchored in bamboo.
+        </h1>
+      </div>
+      <div class="panel rounded-[1.8rem] p-8">
+        <p class="lede">
+          Flowing Boards grew from a simple point of view: longboards should ride with personality,
+          hold up under pressure, and look like objects worth keeping. The redesign keeps that idea
+          intact while cutting away the parts of the old site that hid it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell grid gap-8 pb-12 lg:grid-cols-3">
+    <div class="panel rounded-[1.8rem] p-6">
+      <p class="eyebrow">Material</p>
+      <h2 class="mt-2 text-3xl font-bold">Bamboo-first construction</h2>
+      <p class="mt-4 text-sm leading-8 text-[var(--color-muted)]">
+        Bamboo lamination stays central to the story: rebound, durability, and a recognizable feel
+        underfoot instead of a generic commodity deck.
+      </p>
+    </div>
+
+    <div class="panel rounded-[1.8rem] p-6">
+      <p class="eyebrow">Production</p>
+      <h2 class="mt-2 text-3xl font-bold">Made in Brazil</h2>
+      <p class="mt-4 text-sm leading-8 text-[var(--color-muted)]">
+        Local production matters here because it shapes the identity of the catalog. The new site
+        keeps that visible across landing, product, and checkout pages.
+      </p>
+    </div>
+
+    <div class="panel rounded-[1.8rem] p-6">
+      <p class="eyebrow">Customization</p>
+      <h2 class="mt-2 text-3xl font-bold">Concierge builds</h2>
+      <p class="mt-4 text-sm leading-8 text-[var(--color-muted)]">
+        Some riders want guidance on setup, truck choice, or custom direction. That path is now a
+        direct CTA, not a buried support footnote.
+      </p>
+    </div>
+  </section>
+
+  <section class="shell pb-12">
+    <div class="panel-strong rounded-[2rem] p-8 md:p-10">
+      <div class="grid gap-6 md:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">Customization path</p>
+          <h2 class="section-title">Need help choosing the right build?</h2>
+        </div>
+        <div class="space-y-5">
+          <p class="section-copy">
+            Use WhatsApp as the high-intent consultation channel for riders who need setup guidance,
+            want to understand the differences between shapes, or are planning a custom configuration.
+          </p>
+          <a
+            href="https://wa.me/5511942644400"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex rounded-full bg-[var(--color-accent)] px-6 py-3 font-semibold text-black"
+          >
+            Start a WhatsApp conversation
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

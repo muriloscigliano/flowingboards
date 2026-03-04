@@ -1,0 +1,26 @@
+---
+import CheckoutForm from '../components/CheckoutForm.tsx';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const status = Astro.url.searchParams.get('status');
+---
+
+<BaseLayout
+  title="Checkout | Flowing Boards"
+  description="Review the cart, collect shipping information, and continue to Stripe Checkout."
+>
+  <section class="shell py-12">
+    <div class="mb-8 max-w-3xl space-y-4">
+      <p class="eyebrow">Checkout</p>
+      <h1 class="text-[clamp(3rem,6vw,5.4rem)] font-bold leading-[0.9]">
+        Review the build, then jump into Stripe.
+      </h1>
+      <p class="section-copy">
+        Card and PIX payment methods are configured through Stripe Checkout. Orders are persisted to
+        Neon when the database is connected.
+      </p>
+    </div>
+
+    <CheckoutForm client:load status={status} />
+  </section>
+</BaseLayout>
