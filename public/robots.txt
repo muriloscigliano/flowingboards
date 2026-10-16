@@ -1,0 +1,71 @@
+# robots.txt — crawl policy with rate limiting.
+#
+# WHY THE CRAWL-DELAY: on 2026-10-09 a single day of automated crawling
+# generated 3.1M CDN requests across this Vercel account and paused every
+# site on the shared free-tier quota. Crawl-delay spaces out well-behaved
+# bots. It does NOT stop malicious traffic — Vercel Bot Filtering (dashboard)
+# is the control that does.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Crawl-delay: 10
+
+# ── AI / answer-engine crawlers ──
+# Allowed, but rate-limited. Raise Crawl-delay if usage spikes again.
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 30
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
